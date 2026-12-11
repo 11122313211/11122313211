@@ -4,7 +4,7 @@
 
 **AI × 包装印刷印前工程 · 色彩科学 · Agent 工作流架构**
 
-专注于将确定性的 **包装刀版几何**、**ICC 色彩科学（CIEDE2000 / ISO 12647-2）** 与 **AI Agent 工作流** 融合，打造离线优先（Local-First）、可量化验证、开箱即用的工业级印前软件与效率工具。
+专注于将确定性的 **包装刀版几何**、**ICC 色彩科学（CIEDE2000 / ISO 12647-2 / ICC.1:2022 HDR）** 与 **AI Agent 工作流** 融合，打造离线优先（Local-First）、可量化验证、开箱即用的工业级印前软件与效率工具。
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://github.com/11122313211?tab=repositories&language=python)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://github.com/11122313211/PackStudio)
@@ -20,7 +20,7 @@
 
 ## 印前 AI 工具矩阵全景
 
-围绕包装与商业印刷的完整生产链路，构建了覆盖 **智能接单核价 → 刀版结构设计 → 色彩闭环验证 → 印前预检打样 → 行业教学赋能** 的开源工具矩阵：
+围绕包装与商业印刷的完整生产链路，构建了覆盖 **智能接单核价 → 色彩标准定标 → 包装结构装配 → 终端审稿打样 → 行业教学赋能** 的开源工具矩阵：
 
 ```mermaid
 flowchart LR
@@ -30,12 +30,12 @@ flowchart LR
         PO <--> POS
     end
 
-    subgraph B["2 · 结构刀版与色彩闭环"]
-        PS["PackStudio\n一体化包装印前工作台\n18类刀版 × 五阶段色彩闭环"]
-        CW["color-workshop\nICC 色彩管理闭环平台\nLAB→CMYK 反查 · 2D/3D 色域"]
-        PG["printguard-pro\n纯前端工业级印前预检\nCMYK 分色 · DXF · 3D 折叠"]
-        PS <--> CW
-        PS <--> PG
+    subgraph B["2 · 色彩定标 · 结构装配 · 审稿桥接"]
+        CW["color-workshop\n色彩工程与工艺中枢\n工艺ICC · 配方反查 · 校准 · HDR/iccMAX · 工艺护照"]
+        PS["PackStudio\n轻量包装结构装配台\n18类刀版 × 四阶段图稿/轻预检"]
+        PG["printguard-pro\n纯前端审稿与 AI CEP 桥接\nDXF逆向 · 条码/CIP3 · 护照门禁"]
+        CW -. "工艺 ICC / 工艺护照" .-> PS
+        CW -. "工艺护照 / 专色门禁" .-> PG
     end
 
     subgraph C["3 · 行业知识与教学"]
@@ -60,7 +60,7 @@ flowchart LR
       <br />
       <strong><a href="https://github.com/11122313211/PackStudio">PackStudio</a></strong>
       <br />
-      <sub>18 类参数化刀版 × 五阶段 ICC 色彩闭环工作台</sub>
+      <sub>18 类参数化刀版 × 四阶段轻量色彩预检（4 依赖无状态）</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
       <a href="https://github.com/11122313211/printguard-pro">
@@ -69,7 +69,7 @@ flowchart LR
       <br />
       <strong><a href="https://github.com/11122313211/printguard-pro">printguard-pro</a></strong>
       <br />
-      <sub>零构建纯前端印前预检 · CMYK 分色 · 3D 折叠</sub>
+      <sub>零构建纯前端审稿 · DXF 逆向折叠 · Illustrator CEP 桥接</sub>
     </td>
     <td width="33.3%" align="center" valign="top">
       <a href="https://github.com/11122313211/PrintOps">
@@ -91,9 +91,9 @@ flowchart LR
 
 | 项目 | 定位与核心能力 | 技术栈 | CI / 协议 |
 |---|---|---|---|
-| **[PackStudio](https://github.com/11122313211/PackStudio)** | **一体化包装印前工作台**：18 类参数化盒型、14 项机械校验、离线 3D 折叠、离屏 `ΔE00` 软打样、CMYK 取色/转档、CGATS 验证与五格式刀版导出 | `Python` `Flask` `React 18` `TypeScript` `Three.js` | [![CI](https://github.com/11122313211/PackStudio/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/PackStudio/actions/workflows/ci.yml) |
-| **[color-workshop](https://github.com/11122313211/color-workshop)** | **印前色彩管理闭环平台**：ICC 工艺库、LAB → CMYK 配方反查（CIEDE2000）、实测闭环修正、2D CIE 1931 / 3D 色域可视化 | `Python` `FastAPI` `Canvas` `Three.js` | [![CI](https://github.com/11122313211/color-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/color-workshop/actions/workflows/ci.yml) |
-| **[printguard-pro](https://github.com/11122313211/printguard-pro)** | **工业级印前预检与工程打样工作台**：纯前端零构建，支持 CMYK 物理分色、DXF 刀模逆向、CIEDE2000 色差与 3D 折叠动力学 | `HTML5` `ES Modules` `Canvas` `Three.js` `Illustrator CEP` | [![CI](https://github.com/11122313211/printguard-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/printguard-pro/actions/workflows/ci.yml) |
+| **[color-workshop](https://github.com/11122313211/color-workshop)** | **色彩工程与工艺中枢（管设备与标准）**：工艺 ICC 生命周期库、零依赖二进制体检与 iccMAX/HDR（CICP·PQ·HLG）、LAB→CMYK 反查与 EMA 补偿、真 3D 色域、多轮印刷校准收敛、四光源光谱风险、PDF/X-4 与不可变工艺护照 | `Python` `FastAPI` `Canvas` `Three.js` | [![CI](https://github.com/11122313211/color-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/color-workshop/actions/workflows/ci.yml) |
+| **[PackStudio](https://github.com/11122313211/PackStudio)** | **单件包装结构与拼版装配台（无状态 · 4 依赖）**：18 类参数化盒型、14 项机械校验、离线 3D 折叠、图稿审计、四阶段轻量 `ΔE00` 软打样/CMYK 转档与五格式矢量刀版出片 | `Python` `Flask` `React 18` `TypeScript` `Three.js` | [![CI](https://github.com/11122313211/PackStudio/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/PackStudio/actions/workflows/ci.yml) |
+| **[printguard-pro](https://github.com/11122313211/printguard-pro)** | **纯前端审稿与 AI 插件桥接台（零构建）**：Adobe Illustrator CEP 面板直推、任意 DXF 刀模逆向折叠、条码 BWR / CITO / CIP3 墨区损耗审计，并消费 `color-workshop` 工艺护照门禁 | `HTML5` `ES Modules` `Canvas` `Three.js` `Illustrator CEP` | [![CI](https://github.com/11122313211/printguard-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/printguard-pro/actions/workflows/ci.yml) |
 | **[PrintOps](https://github.com/11122313211/PrintOps)** | **印刷智能下单与核价 Agent**：自动解析自然语言印前需求、18 类印刷品三档比价、可审计风控工作台与标准 MCP 服务 | `Python` `MCP` `Agent` `Web UI` | [![CI](https://github.com/11122313211/PrintOps/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/PrintOps/actions/workflows/ci.yml) |
 | **[print-order-skill](https://github.com/11122313211/print-order-skill)** | **AI Coding Agent 印刷下单 Skill**：面向 Agent 的轻量技能包，开箱完成印刷参数拆解、三档工艺报价与订单交接单生成 | `Python` `Agent Skill` `CLI` | [![CI](https://github.com/11122313211/print-order-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/11122313211/print-order-skill/actions/workflows/ci.yml) |
 | **[Print-Agent](https://github.com/11122313211/Print-Agent)** | **印刷职业教育 AI 教学 Agent**：基于 Dify 工作流与印刷专业 RAG 知识库，面向印刷工艺实训与故障排错教学 | `Dify` `RAG` `Workflow YAML` | [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/11122313211/Print-Agent/blob/main/LICENSE) |
